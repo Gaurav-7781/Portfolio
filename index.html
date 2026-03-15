@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaurav Kumar | Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07090f;--s1:#0c0f1a;--s2:#111626;--s3:#161d30;
+  --y:#e8ff47;--yd:rgba(232,255,71,.12);
+  --bl:#4d9fff;--bld:rgba(77,159,255,.1);
+  --tx:#f0f2ff;--mu:#566080;--mu2:#323850;
+  --br:rgba(255,255,255,.06);--br2:rgba(255,255,255,.1);
+  --ff:'Syne',sans-serif;--fb:'Instrument Sans',sans-serif;--fm:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--tx);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 70% 50% at 15% -5%,rgba(232,255,71,.055),transparent),
+             radial-gradient(ellipse 55% 45% at 92% 65%,rgba(77,159,255,.045),transparent)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 100% 100% at 50% 50%,#000 20%,transparent 80%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
+  padding:22px 64px;background:rgba(7,9,15,.82);backdrop-filter:blur(22px);border-bottom:1px solid var(--br);transition:padding .3s}
+nav.sm{padding:14px 64px}
+.logo{font-family:var(--ff);font-size:1.25rem;font-weight:700;color:var(--tx);letter-spacing:-.3px}
+.logo em{color:var(--y);font-style:normal}
+.nl{display:flex;gap:4px;list-style:none}
+.nl a{font-family:var(--fm);font-size:.7rem;color:var(--mu);text-decoration:none;text-transform:uppercase;
+  letter-spacing:.1em;padding:8px 14px;border-radius:7px;transition:all .22s;display:flex;align-items:center;gap:7px}
+.nl a .nd{width:5px;height:5px;background:var(--y);border-radius:50%;opacity:0;transition:opacity .22s;flex-shrink:0}
+.nl a:hover,.nl a.act{color:var(--y);background:var(--yd)}
+.nl a.act .nd{opacity:1}
+#hero{min-height:100vh;display:flex;align-items:center;padding:130px 64px 80px;position:relative;overflow:hidden;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 18px;background:var(--yd);
+  border:1px solid rgba(232,255,71,.22);border-radius:100px;font-family:var(--fm);font-size:.7rem;
+  color:var(--y);letter-spacing:.08em;text-transform:uppercase;margin-bottom:32px;animation:fu .7s .15s both}
+.bdot{width:7px;height:7px;background:var(--y);border-radius:50%;box-shadow:0 0 7px var(--y);animation:bp 2s infinite}
+@keyframes bp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+h1.hn{font-family:var(--ff);font-size:clamp(4rem,9vw,9rem);font-weight:800;line-height:.88;letter-spacing:-3px;margin-bottom:30px;animation:fu .7s .3s both}
+.hn .ol{display:block;color:transparent;-webkit-text-stroke:2px var(--y)}
+.tw-wrap{font-family:var(--fm);font-size:.82rem;color:var(--y);letter-spacing:.06em;margin-bottom:14px;animation:fu .7s .45s both}
+.cur2{display:inline-block;width:2px;height:.9em;background:var(--y);margin-left:2px;vertical-align:middle;animation:blink .8s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hdesc{font-size:1.05rem;color:var(--mu);max-width:490px;line-height:1.78;font-weight:300;margin-bottom:48px;animation:fu .7s .55s both}
+.hdesc strong{color:var(--tx);font-weight:500}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;animation:fu .7s .65s both}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 32px;border-radius:10px;
+  font-family:var(--ff);font-weight:600;font-size:.88rem;text-decoration:none;
+  transition:all .28s cubic-bezier(.4,0,.2,1)}
+.bty{background:var(--y);color:#07090f;border:none}
+.bty:hover{background:#fff;transform:translateY(-3px);box-shadow:0 14px 36px rgba(232,255,71,.32)}
+.bto{background:transparent;color:var(--tx);border:1px solid var(--br2)}
+.bto:hover{border-color:var(--y);color:var(--y);transform:translateY(-3px)}
+.scroll-ind{position:absolute;bottom:44px;left:64px;display:flex;align-items:center;gap:14px;
+  font-family:var(--fm);font-size:.66rem;color:var(--mu);text-transform:uppercase;letter-spacing:.12em;animation:fu .7s .9s both}
+.strk{width:44px;height:1px;background:var(--mu2);position:relative;overflow:hidden}
+.strk::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--y);animation:sm 2.2s 1.2s infinite}
+@keyframes sm{to{left:100%}}
+section{padding:110px 64px;position:relative;z-index:1}
+.eyebrow{font-family:var(--fm);font-size:.68rem;color:var(--y);text-transform:uppercase;letter-spacing:.16em;margin-bottom:14px}
+.stitle{font-family:var(--ff);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;letter-spacing:-1.5px;line-height:1.05;margin-bottom:56px}
+#skills{background:var(--s1)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px}
+.sc{background:var(--s2);border:1px solid var(--br);border-radius:18px;padding:28px;
+  transition:all .32s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--y),var(--bl));transform:scaleX(0);transform-origin:left;transition:transform .32s}
+.sc:hover{border-color:rgba(232,255,71,.22);transform:translateY(-5px);background:var(--s3);box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.sc:hover::before{transform:scaleX(1)}
+.scat{font-family:var(--fm);font-size:.66rem;color:var(--mu);text-transform:uppercase;letter-spacing:.12em;margin-bottom:18px}
+.stags{display:flex;flex-wrap:wrap;gap:8px}
+.st{padding:6px 14px;background:rgba(255,255,255,.04);border:1px solid var(--br);border-radius:100px;font-size:.8rem;color:var(--tx);transition:all .22s}
+.st:hover{background:var(--yd);border-color:rgba(232,255,71,.28);color:var(--y)}
+.pl{display:flex;flex-direction:column;gap:24px}
+.pc{background:var(--s1);border:1px solid var(--br);border-radius:20px;padding:44px;
+  display:grid;grid-template-columns:1fr 160px;gap:44px;align-items:start;
+  transition:all .32s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+.pc::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(232,255,71,.04),transparent 55%);
+  opacity:0;transition:opacity .35s}
+.pc:hover::after{opacity:1}
+.pc:hover{border-color:rgba(232,255,71,.18);transform:translateY(-4px);box-shadow:0 28px 56px rgba(0,0,0,.55)}
+.pnum{font-family:var(--fm);font-size:.66rem;color:var(--mu);letter-spacing:.1em;margin-bottom:14px}
+.ptitle{font-family:var(--ff);font-size:1.75rem;font-weight:700;letter-spacing:-.4px;margin-bottom:12px;line-height:1.1}
+.pdesc{color:var(--mu);font-size:.93rem;line-height:1.78;margin-bottom:22px;font-weight:300}
+.ptechs{display:flex;flex-wrap:wrap;gap:8px}
+.ptch{padding:4px 12px;background:var(--bld);border:1px solid rgba(77,159,255,.2);border-radius:5px;
+  font-family:var(--fm);font-size:.66rem;color:var(--bl);letter-spacing:.04em}
+.plinks{display:flex;flex-direction:column;gap:10px}
+.plink{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;
+  font-family:var(--fm);font-size:.68rem;text-decoration:none;border:1px solid var(--br2);
+  color:var(--mu);transition:all .22s;white-space:nowrap}
+.plink:hover{border-color:var(--y);color:var(--y);background:var(--yd)}
+.plink svg{width:13px;height:13px;flex-shrink:0}
+#training{background:var(--s1)}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.tlabel{font-family:var(--fm);font-size:.66rem;color:var(--mu);text-transform:uppercase;letter-spacing:.14em;margin-bottom:26px}
+.tline{padding-left:28px;position:relative}
+.tline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,var(--y),var(--bl),transparent)}
+.ti{position:relative;margin-bottom:40px}
+.td{position:absolute;left:-33px;top:7px;width:10px;height:10px;background:var(--y);border-radius:50%;
+  box-shadow:0 0 0 3px rgba(232,255,71,.14),0 0 12px rgba(232,255,71,.4)}
+.tdate{font-family:var(--fm);font-size:.66rem;color:var(--y);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.ttitle{font-family:var(--ff);font-size:1.18rem;font-weight:700;margin-bottom:6px}
+.torg{font-size:.86rem;color:var(--bl);margin-bottom:12px;font-weight:500}
+.tbody{color:var(--mu);font-size:.88rem;line-height:1.78;font-weight:300}
+.cl{display:flex;flex-direction:column;gap:12px}
+.cert{display:flex;align-items:center;gap:17px;padding:19px 22px;background:var(--s2);
+  border:1px solid var(--br);border-radius:16px;text-decoration:none;color:inherit;
+  transition:all .28s;position:relative;overflow:hidden}
+.cert::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--y),var(--bl))}
+.cert:hover{border-color:rgba(232,255,71,.22);transform:translateX(7px);background:var(--s3)}
+.cico{width:44px;height:44px;flex-shrink:0;background:rgba(232,255,71,.07);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+.cnm{font-family:var(--ff);font-weight:600;font-size:.92rem;margin-bottom:4px}
+.csc{font-family:var(--fm);font-size:.66rem;color:var(--mu);text-transform:uppercase;letter-spacing:.08em}
+.carr{color:var(--mu);transition:all .28s;font-size:.9rem;margin-left:auto}
+.cert:hover .carr{color:var(--y);transform:translateX(4px)}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:20px}
+.ec{background:var(--s1);border:1px solid var(--br);border-radius:20px;padding:36px;transition:all .32s;position:relative;overflow:hidden}
+.ec::after{content:'';position:absolute;top:-30px;right:-30px;width:130px;height:130px;background:radial-gradient(circle,rgba(77,159,255,.07),transparent 70%);pointer-events:none}
+.ec:hover{border-color:rgba(77,159,255,.22);transform:translateY(-5px);box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.edeg{font-family:var(--fm);font-size:.66rem;color:var(--bl);text-transform:uppercase;letter-spacing:.1em;margin-bottom:13px}
+.esc{font-family:var(--ff);font-size:1.18rem;font-weight:700;margin-bottom:7px;letter-spacing:-.2px}
+.eloc{font-size:.83rem;color:var(--mu);margin-bottom:17px}
+.ebadge{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;background:rgba(232,255,71,.07);border:1px solid rgba(232,255,71,.17);border-radius:8px;font-family:var(--fm);font-size:.74rem;color:var(--y)}
+.eper{font-family:var(--fm);font-size:.68rem;color:var(--mu);margin-top:14px}
+#contact{background:var(--s1)}
+.cwrap{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center}
+.ch2{font-family:var(--ff);font-size:clamp(2.6rem,5vw,4rem);font-weight:700;letter-spacing:-2px;line-height:1;margin-bottom:20px}
+.ch2 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--y)}
+.cdesc{color:var(--mu);line-height:1.78;margin-bottom:36px;font-weight:300}
+.citems{display:flex;flex-direction:column;gap:11px}
+.ci{display:flex;align-items:center;gap:17px;padding:17px 21px;background:var(--s2);border:1px solid var(--br);border-radius:16px;text-decoration:none;color:inherit;transition:all .28s}
+.ci:hover{border-color:var(--y);transform:translateX(8px);background:var(--s3)}
+.cico2{width:43px;height:43px;flex-shrink:0;background:rgba(232,255,71,.07);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.clbl{font-family:var(--fm);font-size:.64rem;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
+.cval{font-size:.9rem;color:var(--tx);font-weight:500}
+.cvis{display:flex;align-items:center;justify-content:center;position:relative;min-height:360px}
+.cring{position:absolute;border-radius:50%;border:1px solid rgba(232,255,71,.08);animation:rp 4s ease-in-out infinite}
+@keyframes rp{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.04);opacity:.25}}
+.cmono{font-family:var(--ff);font-size:clamp(5.5rem,11vw,10.5rem);font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(232,255,71,.12);letter-spacing:-4px;line-height:1;user-select:none;z-index:1;position:relative}
+footer{padding:34px 64px;border-top:1px solid var(--br);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.fl{font-family:var(--fm);font-size:.68rem;color:var(--mu)}
+.fl span{color:var(--y)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .68s cubic-bezier(.4,0,.2,1),transform .68s cubic-bezier(.4,0,.2,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes fu{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.pt{position:fixed;border-radius:50%;pointer-events:none;z-index:0;animation:ptf linear infinite}
+@keyframes ptf{0%{transform:translateY(100vh);opacity:0}10%{opacity:.7}90%{opacity:.7}100%{transform:translateY(-80px);opacity:0}}
+@media(max-width:860px){
+  nav{padding:15px 22px}.nl{display:none}
+  #hero{padding:100px 22px 70px}.scroll-ind{left:22px;bottom:28px}
+  section{padding:68px 22px}
+  .pc{grid-template-columns:1fr}.plinks{flex-direction:row}
+  .tl{grid-template-columns:1fr;gap:48px}
+  .cwrap{grid-template-columns:1fr;gap:44px}.cvis{display:none}
+  footer{padding:22px;flex-direction:column;gap:8px;text-align:center}
+  h1.hn{font-size:clamp(3.5rem,12vw,6rem);letter-spacing:-2px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">Gaurav<em> Kumar</em></div>
+  <ul class="nl">
+    <li><a href="#hero"><span class="nd"></span>Home</a></li>
+    <li><a href="#skills"><span class="nd"></span>Skills</a></li>
+    <li><a href="#projects"><span class="nd"></span>Projects</a></li>
+    <li><a href="#training"><span class="nd"></span>Training</a></li>
+    <li><a href="#education"><span class="nd"></span>Education</a></li>
+    <li><a href="#contact"><span class="nd"></span>Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div>
+    <div class="badge"><span class="bdot"></span>Available for Opportunities</div>
+    <h1 class="hn">GAURAV<span class="ol">KUMAR</span></h1>
+    <div class="tw-wrap"><span id="tw"></span><span class="cur2"></span></div>
+    <p class="hdesc">B.Tech CSE student at <strong>Lovely Professional University</strong>, building full-stack web experiences with clean code and thoughtful design.</p>
+    <div class="ctas">
+      <a href="#projects" class="btn bty">View Projects &rarr;</a>
+      <a href="#contact" class="btn bto">Let's Connect</a>
+    </div>
+  </div>
+  <div class="scroll-ind"><div class="strk"></div>Scroll to explore</div>
+</section>
+
+<section id="skills">
+  <div class="rv"><div class="eyebrow">01 — Skills</div></div>
+  <div class="rv"><h2 class="stitle">What I work with</h2></div>
+  <div class="sgrid">
+    <div class="rv sc">
+      <div class="scat">Languages</div>
+      <div class="stags">
+        <span class="st">C++</span><span class="st">JavaScript</span><span class="st">Python</span><span class="st">Java</span><span class="st">C</span><span class="st">PHP</span>
+      </div>
+    </div>
+    <div class="rv sc">
+      <div class="scat">Web Technologies</div>
+      <div class="stags">
+        <span class="st">HTML</span><span class="st">CSS</span><span class="st">Tailwind CSS</span><span class="st">Node.js</span><span class="st">React</span>
+      </div>
+    </div>
+    <div class="rv sc">
+      <div class="scat">Databases</div>
+      <div class="stags">
+        <span class="st">MySQL</span><span class="st">MongoDB</span>
+      </div>
+    </div>
+    <div class="rv sc">
+      <div class="scat">Tools &amp; Soft Skills</div>
+      <div class="stags">
+        <span class="st">Git</span><span class="st">GitHub</span><span class="st">Problem-Solving</span><span class="st">Teamwork</span><span class="st">Adaptability</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="rv"><div class="eyebrow">02 — Projects</div></div>
+  <div class="rv"><h2 class="stitle">Things I've built</h2></div>
+  <div class="pl">
+    <div class="rv pc" id="p1">
+      <div>
+        <div class="pnum">01</div>
+        <div class="ptitle">Interactive Learning Management System</div>
+        <p class="pdesc">A full-stack LMS for streamlined course management, assignment submission, and user interaction. Features secure role-based authentication (Admin, Teacher, Student) using PHP &amp; MySQL, with complete CRUD operations for course content and student data.</p>
+        <div class="ptechs">
+          <span class="ptch">HTML</span><span class="ptch">CSS</span><span class="ptch">JavaScript</span><span class="ptch">PHP</span><span class="ptch">MySQL</span>
+        </div>
+      </div>
+      <div class="plinks">
+        <a href="https://class-room-7txv9ff6z-gaurav-7781s-projects.vercel.app" class="plink" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Live Demo
+        </a>
+      </div>
+    </div>
+    <div class="rv pc" id="p2">
+      <div>
+        <div class="pnum">02</div>
+        <div class="ptitle">Data Visualization &amp; Analytics Dashboard</div>
+        <p class="pdesc">An interactive web dashboard for analyzing and visualizing traffic data, enabling clearer interpretation of patterns and trends. Built with dynamic UI components, interactive data displays, and a scalable responsive frontend architecture.</p>
+        <div class="ptechs">
+          <span class="ptch">JavaScript</span><span class="ptch">CSS</span><span class="ptch">HTML</span><span class="ptch">PHP</span>
+        </div>
+      </div>
+      <div class="plinks">
+        <a href="https://traffic-analyser-nine.vercel.app/" class="plink" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Live Demo
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="training">
+  <div class="rv"><div class="eyebrow">03 — Training &amp; Certificates</div></div>
+  <div class="rv"><h2 class="stitle">Learning journey</h2></div>
+  <div class="tl">
+    <div>
+      <div class="tlabel">Training</div>
+      <div class="tline">
+        <div class="rv ti">
+          <div class="td"></div>
+          <div class="tdate">Jun '25 — Jul '25</div>
+          <div class="ttitle">Summer Training in C++ Programming</div>
+          <div class="torg">CSE Pathshala</div>
+          <div class="tbody">Built a solid foundation in C++ covering variables, functions, pointers, and memory management. Applied OOP — classes, inheritance, encapsulation — and sharpened problem-solving skills through data structures and coding exercises.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="tlabel">Certifications</div>
+      <div class="cl">
+        <a href="https://drive.google.com/file/d/115x_sURTLJmxNUQHNQdmGm_tKNbdVfSj/view?usp=sharing" class="rv cert" target="_blank" rel="noopener noreferrer">
+          <div class="cico">⚡</div>
+          <div><div class="cnm">C++ Programming: OOPs and DSA</div><div class="csc">CSE Pathshala · Jul '25</div></div>
+          <span class="carr">→</span>
+        </a>
+        <a href="https://coursera.org/share/3e1fe94e80331558a2f63dd085a7ba04" class="rv cert" target="_blank" rel="noopener noreferrer">
+          <div class="cico">🌐</div>
+          <div><div class="cnm">Bits and Bytes of Computer Networking</div><div class="csc">Coursera · Sept '24</div></div>
+          <span class="carr">→</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1uoAsm39bcXfBmEogtejNTuHjGvAnaUaU/view?usp=sharing" class="rv cert" target="_blank" rel="noopener noreferrer">
+          <div class="cico">🎨</div>
+          <div><div class="cnm">Responsive Web Design</div><div class="csc">FreeCodeCamp · Apr '24</div></div>
+          <span class="carr">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="rv"><div class="eyebrow">04 — Education</div></div>
+  <div class="rv"><h2 class="stitle">Academic background</h2></div>
+  <div class="egrid">
+    <div class="rv ec">
+      <div class="edeg">B.Tech — Computer Science &amp; Engineering</div>
+      <div class="esc">Lovely Professional University</div>
+      <div class="eloc">📍 Phagwara, Punjab</div>
+      <div class="ebadge">⭐ CGPA: 7.2</div>
+      <div class="eper">Aug '23 — Present</div>
+    </div>
+    <div class="rv ec">
+      <div class="edeg">Intermediate (Class XII)</div>
+      <div class="esc">Kendriya Vidyalaya No. 3</div>
+      <div class="eloc">📍 Bokaro, Jharkhand</div>
+      <div class="ebadge">📈 75%</div>
+      <div class="eper">Apr '20 — Mar '22</div>
+    </div>
+    <div class="rv ec">
+      <div class="edeg">Matriculation (Class X)</div>
+      <div class="esc">Kendriya Vidyalaya No. 3</div>
+      <div class="eloc">📍 Bokaro, Jharkhand</div>
+      <div class="ebadge">📈 83.3%</div>
+      <div class="eper">Apr '19 — Mar '20</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="cwrap">
+    <div>
+      <div class="rv"><div class="eyebrow">05 — Contact</div></div>
+      <div class="rv"><h2 class="ch2">Let's build<span>together.</span></h2></div>
+      <div class="rv"><p class="cdesc">Open to internships, collaborations, and exciting projects. Drop a message — I'd love to hear from you.</p></div>
+      <div class="citems">
+        <a href="mailto:gaurav.kumar@example.com" class="rv ci">
+          <div class="cico2">✉️</div>
+          <div><div class="clbl">Email</div><div class="cval">gaurav.kumar@example.com</div></div>
+        </a>
+        <a href="https://www.linkedin.com/in/gaurav7781/" class="rv ci" target="_blank" rel="noopener noreferrer">
+          <div class="cico2">💼</div>
+          <div><div class="clbl">LinkedIn</div><div class="cval">linkedin.com/in/gaurav7781</div></div>
+        </a>
+        <a href="https://github.com/Gaurav-7781/" class="rv ci" target="_blank" rel="noopener noreferrer">
+          <div class="cico2">🐙</div>
+          <div><div class="clbl">GitHub</div><div class="cval">github.com/Gaurav-7781</div></div>
+        </a>
+        <a href="tel:+919234599621" class="rv ci">
+          <div class="cico2">📱</div>
+          <div><div class="clbl">Mobile</div><div class="cval">+91 9234599621</div></div>
+        </a>
+      </div>
+    </div>
+    <div class="cvis">
+      <div class="cring" style="width:340px;height:340px"></div>
+      <div class="cring" style="width:240px;height:240px;animation-delay:.9s"></div>
+      <div class="cring" style="width:140px;height:140px;animation-delay:1.8s"></div>
+      <div class="cmono">GK</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">Designed &amp; built by <span>Gaurav Kumar</span> · 2025</div>
+  <div class="fl" style="color:var(--mu2)">B.Tech CSE @ LPU</div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sm',scrollY>60));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.nl a').forEach(l=>l.classList.remove('act'));const a=document.querySelector(`.nl a[href="#${e.target.id}"]`);if(a)a.classList.add('act')}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+const rv=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%5)*75+'ms';rv.observe(el)});
+document.querySelectorAll('.pc').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')})});
+const tw=document.getElementById('tw');
+const words=['Full Stack Developer','Problem Solver','CSE Student @ LPU'];
+let wi=0,ci=0,del=false;
+function tick(){const w=words[wi];if(!del){tw.textContent=w.slice(0,++ci);if(ci===w.length){del=true;setTimeout(tick,1900);return}}else{tw.textContent=w.slice(0,--ci);if(ci===0){del=false;wi=(wi+1)%words.length}}setTimeout(tick,del?42:82)}
+setTimeout(tick,800);
+function mkPt(){const p=document.createElement('div');p.className='pt';const s=Math.random()*2.2+.7,dur=Math.random()*13+9,dl=Math.random()*4;p.style.cssText=`left:${Math.random()*100}vw;width:${s}px;height:${s}px;background:${Math.random()>.5?'rgba(232,255,71,.55)':'rgba(77,159,255,.55)'};animation-duration:${dur}s;animation-delay:${dl}s`;document.body.appendChild(p);setTimeout(()=>p.remove(),(dur+dl)*1000+200)}
+setInterval(mkPt,1900);
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})})});
+</script>
+</body>
+</html>
